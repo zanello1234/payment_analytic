@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit the payment form view to add analytic account field -->
+    <record id="account_payment_form_inherit_analytic" model="ir.ui.view">
+        <field name="name">account.payment.form.inherit.analytic</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='ref']" position="after">
+                <field name="analytic_account_id" 
+                       string="Analytic Account"
+                       invisible="state != 'draft'"
+                       domain="[('plan_id', '!=', False)]"
+                       context="{'default_plan_id': False}"
+                       options="{'no_create_edit': True, 'no_create': True}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
